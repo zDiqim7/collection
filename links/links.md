@@ -41,6 +41,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Dribbble](https://dribbble.com/) — Komunitas dan galeri showcase inspirasi desain UI/UX, ilustrasi, dan portofolio desainer
 - [ThemeForest](https://themeforest.net) — Marketplace template website, tema WordPress, dan aset UI frontend
 - [Figma](https://www.figma.com) — Tool desain UI/UX kolaboratif dan prototyping berbasis web
+- [Keebs — Oatmello & Ornithology](https://keebs.com/work/oatmello-ornithology/) — Portofolio ilustrasi dan artwork lofi oleh John Lee (Keebs)
 
 ## 3. Developer Tools, Stacks & Backend
 
@@ -75,6 +76,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [CourseLit](https://github.com/codelitdev/courselit) — Platform LMS open-source
 - [The Git City](https://www.thegitcity.com) — Visualisasi profil GitHub dalam bentuk kota 3D
 - [Parrot Live](https://github.com/hugomd/parrot.live) — Animasi terminal party parrot via `curl parrot.live`
+- [Arisu Soft](https://arisusoft.com) — Platform layanan bot dan otomasi dari Arisu Soft
 
 ## 4. AI Agents, MCP & Coding Assistants
 
@@ -93,6 +95,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [MCP Servers Directory](https://mcpservers.org) — Katalog kumpulan Model Context Protocol (MCP) servers
 - [System Prompts & AI Models Archive](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) — Arsip system prompt berbagai AI coding tools
 - [Andrej Karpathy Skills](https://github.com/multica-ai/andrej-karpathy-skills) — Koleksi skill & prompt engineering untuk AI agent
+- [unslop](https://github.com/heydamir/unslop) — Agent skill dan tool untuk menyaring serta merapikan UI generik hasil AI
 - [Prompts.chat](https://prompts.chat) — Kumpulan prompt siap pakai untuk berbagai kebutuhan AI
 - [Devin AI](https://devin.ai) — Autonomous AI software engineer dari Cognition
 - [Lovable](https://lovable.dev) — AI fullstack web app builder
@@ -101,6 +104,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Fellou](https://fellou.ai) — Agentic AI browser untuk otomasi riset dan workflow web
 - [Nous Research (Hermes Agent)](https://github.com/NousResearch) — Riset dan model/agent LLM open-source
 - [MiniMax](https://www.minimax.io) — Model AI multimodal & LLM
+- [Mistral AI](https://mistral.ai) — Platform AI dan model LLM open-weight & frontier dari Prancis
 - [Together AI](https://www.together.ai) — Cloud inference untuk menjalankan model AI open-source
 - [ZenMux](https://zenmux.ai) — AI model router / gateway
 - [OmniRoute](https://www.omniroute.online) — API routing untuk berbagai provider AI
@@ -164,6 +168,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) — Materi dan lab gratis terbaik untuk belajar web security (SQLi, XSS, dll)
 - [TCM Security Academy](https://academy.tcm-sec.com) — Kursus ethical hacking dan penetration testing
+- [ARTEX](https://github.com/BaaRai/ARTEX) — Platform penetration testing otonom berbasis LLM (open-source)
 - [Ghidra](https://ghidra-sre.org) — Framework reverse engineering open-source buatan NSA
 - [Reverse Engineering Guide](https://github.com/mytechnotalent/Reverse-Engineering) — Repositori pembelajaran reverse engineering dari dasar
 - [REA](https://github.com/morluto/rea) - One MCP for reverse engineering across binaries, applications, and runtime behavior.
@@ -200,6 +205,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Wattpad](https://www.wattpad.com) — Platform baca dan tulis cerita gratis (alternatif Kindle)
 - [123Apps](https://123apps.com) — 50+ web tools gratis untuk edit audio, video, dan PDF
 - [MrFreeTools](https://mrfreetools.com) — Kumpulan utilitas web gratis dalam satu tempat
+- [Jellykit](https://jellykit.site/) — Kumpulan 500+ utilitas web gratis berbasis browser (PDF, gambar, data, dan dev tools)
 - [Canva Education](https://www.canva.com/education/) — Gunakan akun pelajar/mahasiswa untuk membuka fitur Canva Pro secara gratis
 
 ## 8. Learning Platforms & Free Courses
@@ -255,6 +261,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 ## 10. Fun, Retro & Random Repos
 
 - [Emupedia](https://emupedia.net) — Kumpulan game klasik dan OS retro yang bisa dimainkan langsung di browser
+- [WASM Arcade](https://wasmarcade.com/) — Platform game retro dan port game klasik di browser berbasis WebAssembly
 - [World Monitor](https://worldmonitor.app) — Dashboard pemantauan aktivitas global real-time
 - [GitReverse](https://gitreverse.com) — Tool eksplorasi repositori Git
 - [t4n-os](https://github.com/t4n-labs/t4n-os) — Web OS eksperimental oleh t4n-labs

@@ -255,6 +255,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Paidwork](https://www.paidwork.com) — Microtasks dan survei online
 - [Swagbucks](https://www.swagbucks.com) — Survei dan cashback online
 - [Kerjawoy.id](https://kerjawoy.id) — Info lowongan kerja Indonesia
+- [LokaKerja](https://lokakerja.id/home) — Platform informasi lowongan kerja luar negeri dan program persiapannya (rebrand dari Kerja Woy)
 - [Crypto Fundraising](https://crypto-fundraising.info) — Tracker pendanaan dan investor project Web3
 - [HackQuest](https://www.hackquest.io) — Platform belajar Web3 dan hackathon developer
 

@@ -77,6 +77,8 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [The Git City](https://www.thegitcity.com) — Visualisasi profil GitHub dalam bentuk kota 3D
 - [Parrot Live](https://github.com/hugomd/parrot.live) — Animasi terminal party parrot via `curl parrot.live`
 - [Arisu Soft](https://arisusoft.com) — Platform layanan bot dan otomasi dari Arisu Soft
+- [Tailscale](https://tailscale.com/) — Zero Trust mesh VPN berbasis WireGuard untuk menghubungkan perangkat, server, dan jaringan secara aman
+- [Okta Developer](https://developer.okta.com/) — Portal developer, SDK, dan dokumentasi IAM/autentikasi (SSO, MFA, OAuth 2.0/OIDC) dari Okta
 
 ## 4. AI Agents, MCP & Coding Assistants
 
@@ -96,6 +98,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [System Prompts & AI Models Archive](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) — Arsip system prompt berbagai AI coding tools
 - [Andrej Karpathy Skills](https://github.com/multica-ai/andrej-karpathy-skills) — Koleksi skill & prompt engineering untuk AI agent
 - [unslop](https://github.com/heydamir/unslop) — Agent skill dan tool untuk menyaring serta merapikan UI generik hasil AI
+- [pstack](https://github.com/backnotprop/pstack) — Koleksi skill, prinsip, dan playbook engineering untuk AI coding agents agar mengurangi slop code
 - [Prompts.chat](https://prompts.chat) — Kumpulan prompt siap pakai untuk berbagai kebutuhan AI
 - [Devin AI](https://devin.ai) — Autonomous AI software engineer dari Cognition
 - [Lovable](https://lovable.dev) — AI fullstack web app builder
@@ -114,6 +117,13 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [OWASP](https://owasp-finbot-ctf.org) - An intentionally vulnerable agentic AI platform for learning, testing, and practicing Agentic AI security.
 - [Antislop](https://antislop.ai.id/install?tab=single) — Ruleset dan MCP/CLI untuk menyaring output AI generik ("slop") pada UI, copy, dan kode
 - [Dahl Inference](https://inference.dahl.global/status) — Platform & status AI inference API untuk model LLM open-weight berbasis jaringan GPU terdesentralisasi
+- [Herdr](https://herdr.dev/) — Terminal runtime dan workspace persisten untuk menjalankan serta memantau AI coding agents
+- [Troupe](https://usetroupe.dev/) — Workspace open-source lokal untuk AI coding agents dengan terminal, editor, Git worktree, dan manajemen multi-akun
+- [T3 Code](https://t3.codes/) — Interface dan control plane open-source untuk mengelola AI coding agents (BYOS) lintas perangkat
+- [BrowserOS](https://www.browseros.com/) — Browser Chromium open-source berbasis privasi dengan integrasi AI dan agentic automation (MCP)
+- [Obscura](https://github.com/h4ckf0r0day/obscura) — Headless browser engine ringan berbasis Rust & V8 dengan dukungan CDP dan MCP untuk scraping dan AI agent
+- [TokenGratis AI](https://tokengratis.id/) — Direktori penyedia API dan model AI/LLM gratis (free tier) untuk developer Indonesia
+- [The Garden of the Forgotten Prompt](https://adventure.wietsevenema.eu/) — Game text-adventure interaktif untuk melatih dan menguji AI agent otonom
 
 ## 5. AI Image, Video, Audio & Productivity
 
@@ -169,6 +179,9 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [PortSwigger Web Security Academy](https://portswigger.net/web-security) — Materi dan lab gratis terbaik untuk belajar web security (SQLi, XSS, dll)
 - [TCM Security Academy](https://academy.tcm-sec.com) — Kursus ethical hacking dan penetration testing
 - [ARTEX](https://github.com/BaaRai/ARTEX) — Platform penetration testing otonom berbasis LLM (open-source)
+- [AllHackingTools](https://github.com/mishakorzik/AllHackingTools1) — Framework dan script otomasi all-in-one tool penetration testing untuk Termux dan Linux
+- [Nikto](https://github.com/sullo/nikto) — Scanner kerentanan web server open-source untuk audit keamanan dan konfigurasi
+- [Clouds Against Humanity](https://github.com/ChiefGyk3D/Clouds-Against-Humanity) — Proyek referensi dan homelab open-source untuk belajar cloud security, IaC, dan Zero Trust
 - [Ghidra](https://ghidra-sre.org) — Framework reverse engineering open-source buatan NSA
 - [Reverse Engineering Guide](https://github.com/mytechnotalent/Reverse-Engineering) — Repositori pembelajaran reverse engineering dari dasar
 - [REA](https://github.com/morluto/rea) - One MCP for reverse engineering across binaries, applications, and runtime behavior.
@@ -219,6 +232,8 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [LanguagePod101](https://www.innovativelanguage.com) — Platform belajar berbagai bahasa asing
 - [Medium](https://medium.com) — Platform blog & artikel teknis terbaik dari praktisi industri
 - [Atlas.org](https://atlas.org) — Sumber referensi dan pembelajaran terbuka
+- [LearnHarness](https://github.com/amosblomqvist/learnharness) — Aplikasi desktop open-source berbasis AI tutor terstruktur untuk belajar materi kompleks secara lokal
+- [Ailene](https://www.ailene.id/) — Platform pembelajaran online berbahasa Indonesia untuk menguasai AI dan workflow kerja sehari-hari
 
 ### Coursera Free Certificates (Specializations)
 - [Natural Language Processing Specialization](https://imp.i384100.net/RyoKgX) — Coursera NLP
@@ -256,6 +271,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Swagbucks](https://www.swagbucks.com) — Survei dan cashback online
 - [Kerjawoy.id](https://kerjawoy.id) — Info lowongan kerja Indonesia
 - [LokaKerja](https://lokakerja.id/home) — Platform informasi lowongan kerja luar negeri dan program persiapannya (rebrand dari Kerja Woy)
+- [PetaGaji](https://petagaji.com/) — Platform transparansi dan benchmark gaji berbasis komunitas di Indonesia beserta kalkulator PPh 21 & BPJS
 - [Crypto Fundraising](https://crypto-fundraising.info) — Tracker pendanaan dan investor project Web3
 - [HackQuest](https://www.hackquest.io) — Platform belajar Web3 dan hackathon developer
 

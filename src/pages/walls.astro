@@ -145,5 +145,10 @@ const wallpapers = Object.entries(wallModules)
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
     });
+
+    const previewTarget = new URLSearchParams(window.location.search).get('preview');
+    if (previewTarget) {
+      document.querySelector(`.preview-trigger[data-name="${CSS.escape(previewTarget)}"]`)?.click();
+    }
   </script>
 </BaseLayout>

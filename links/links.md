@@ -99,6 +99,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Andrej Karpathy Skills](https://github.com/multica-ai/andrej-karpathy-skills) — Koleksi skill & prompt engineering untuk AI agent
 - [unslop](https://github.com/heydamir/unslop) — Agent skill dan tool untuk menyaring serta merapikan UI generik hasil AI
 - [pstack](https://github.com/backnotprop/pstack) — Koleksi skill, prinsip, dan playbook engineering untuk AI coding agents agar mengurangi slop code
+- [Cursor Plugins](https://github.com/cursor/plugins) — Spesifikasi dan repositori plugin resmi untuk Cursor IDE (rules, skills, agents, commands, dan MCP)
 - [Prompts.chat](https://prompts.chat) — Kumpulan prompt siap pakai untuk berbagai kebutuhan AI
 - [Devin AI](https://devin.ai) — Autonomous AI software engineer dari Cognition
 - [Lovable](https://lovable.dev) — AI fullstack web app builder

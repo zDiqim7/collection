@@ -51,6 +51,7 @@ const docs = Object.entries(rawDocs)
           <button
             type="button"
             data-target={doc.id}
+            data-relative={`docs/${doc.relative}`}
             class:list={[
               'doc-tab w-full text-left px-3 py-2.5 rounded-xl font-mono text-xs transition-colors flex flex-col gap-0.5',
               idx === 0
@@ -125,5 +126,10 @@ const docs = Object.entries(rawDocs)
         }, 1500);
       });
     });
+
+    const docTarget = new URLSearchParams(window.location.search).get('doc');
+    if (docTarget) {
+      document.querySelector(`.doc-tab[data-relative="docs/${CSS.escape(docTarget)}"]`)?.click();
+    }
   </script>
 </BaseLayout>

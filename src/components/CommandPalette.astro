@@ -1,0 +1,266 @@
+---
+import { getSearchIndex } from '../lib/search-index';
+
+const { items, counts } = getSearchIndex(import.meta.env.BASE_URL);
+const searchData = JSON.stringify(items).replace(/</g, '\\u003C');
+---
+
+<div
+  id="cmd-palette"
+  class="hidden fixed inset-0 z-50 bg-zinc-950/75 backdrop-blur-sm p-4 sm:pt-20 flex-col items-center"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Global Search"
+>
+  <div class="w-full max-w-2xl rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#111114] shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
+    <!-- Input Bar -->
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+      <svg class="w-4 h-4 text-purple-500 dark:text-yellow-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="cmd-input"
+        type="text"
+        autocomplete="off"
+        placeholder="Cari walls, links, atau isi docs... (prefix: w: l: d:)"
+        class="w-full bg-transparent text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none"
+      />
+      <kbd class="hidden sm:inline-block px-2 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 font-mono text-[10px] text-zinc-400">
+        ESC
+      </kbd>
+    </div>
+
+    <!-- Scope Tabs -->
+    <div class="flex items-center justify-between gap-2 px-4 py-2 border-b border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/50 font-mono text-[11px] overflow-x-auto">
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-scope="all" class="cmd-scope active px-2.5 py-1 rounded-md bg-zinc-900 text-yellow-300 dark:bg-yellow-400 dark:text-zinc-950 font-semibold">
+          All ({items.length})
+        </button>
+        <button type="button" data-scope="link" class="cmd-scope px-2.5 py-1 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200">
+          Links ({counts.links})
+        </button>
+        <button type="button" data-scope="doc" class="cmd-scope px-2.5 py-1 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200">
+          Docs ({counts.docs})
+        </button>
+        <button type="button" data-scope="wall" class="cmd-scope px-2.5 py-1 rounded-md text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200">
+          Walls ({counts.walls})
+        </button>
+      </div>
+      <span id="cmd-status" class="text-zinc-400 shrink-0"></span>
+    </div>
+
+    <!-- Results List -->
+    <div id="cmd-results" class="p-2 overflow-y-auto space-y-1 flex-1"></div>
+
+    <!-- Footer Hints -->
+    <div class="px-4 py-2 border-t border-zinc-100 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950/50 flex items-center justify-between font-mono text-[10px] text-zinc-400">
+      <div class="flex items-center gap-3">
+        <span>↑↓ navigate</span>
+        <span>↵ open</span>
+      </div>
+      <span>prefix: w: walls · l: links · d: docs</span>
+    </div>
+  </div>
+</div>
+
+<script id="global-search-data" type="application/json" set:html={searchData}></script>
+
+<script is:inline>
+  (() => {
+    const palette = document.getElementById('cmd-palette');
+    const input = document.getElementById('cmd-input');
+    const resultsEl = document.getElementById('cmd-results');
+    const statusEl = document.getElementById('cmd-status');
+    const scopeBtns = document.querySelectorAll('.cmd-scope');
+    const dataEl = document.getElementById('global-search-data');
+
+    if (!palette || !input || !resultsEl || !dataEl) return;
+
+    const allItems = JSON.parse(dataEl.textContent || '[]');
+    let currentScope = 'all';
+    let filteredItems = [];
+    let selectedIndex = 0;
+
+    function openPalette(initialQuery = '') {
+      palette.classList.remove('hidden');
+      palette.classList.add('flex');
+      input.value = initialQuery;
+      input.focus();
+      runSearch();
+    }
+
+    function closePalette() {
+      palette.classList.add('hidden');
+      palette.classList.remove('flex');
+    }
+
+    function setScopeUI(scope) {
+      currentScope = scope;
+      scopeBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-scope') === scope;
+        btn.classList.toggle('bg-zinc-900', isMatch);
+        btn.classList.toggle('text-yellow-300', isMatch);
+        btn.classList.toggle('dark:bg-yellow-400', isMatch);
+        btn.classList.toggle('dark:text-zinc-950', isMatch);
+        btn.classList.toggle('font-semibold', isMatch);
+        btn.classList.toggle('text-zinc-500', !isMatch);
+      });
+    }
+
+    function scoreItem(item, query) {
+      if (!query) return 1;
+      const title = item.title.toLowerCase();
+      const sub = item.subtitle.toLowerCase();
+      const cat = item.category.toLowerCase();
+      let score = 0;
+
+      if (title === query) score += 100;
+      else if (title.startsWith(query)) score += 60;
+      else if (title.includes(query)) score += 40;
+
+      if (cat.includes(query) || sub.includes(query)) score += 25;
+      if (item.keywords.includes(query)) score += 10;
+      return score;
+    }
+
+    function runSearch() {
+      let raw = input.value.trim();
+      let effectiveScope = currentScope;
+
+      // Deteksi prefix w:, l:, d:
+      const prefixMatch = raw.match(/^(w|l|d):\s*(.*)$/i);
+      if (prefixMatch) {
+        const map = { w: 'wall', l: 'link', d: 'doc' };
+        effectiveScope = map[prefixMatch[1].toLowerCase()];
+        raw = prefixMatch[2].trim();
+      }
+
+      const q = raw.toLowerCase();
+      const scored = [];
+
+      for (const item of allItems) {
+        if (effectiveScope !== 'all' && item.type !== effectiveScope) continue;
+        const s = scoreItem(item, q);
+        if (s > 0) scored.push({ item, score: s });
+      }
+
+      if (q) scored.sort((a, b) => b.score - a.score);
+      filteredItems = scored.slice(0, 30).map((entry) => entry.item);
+      selectedIndex = 0;
+
+      if (statusEl) statusEl.textContent = `${scored.length} match`;
+      renderResults();
+    }
+
+    function renderResults() {
+      if (filteredItems.length === 0) {
+        resultsEl.innerHTML = `<div class="py-10 text-center font-mono text-xs text-zinc-400">Tidak ada hasil yang cocok.</div>`;
+        return;
+      }
+
+      const badgeStyles = {
+        wall: 'bg-yellow-400/20 text-amber-700 dark:text-yellow-300 border-yellow-400/30',
+        link: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
+        doc: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+      };
+
+      resultsEl.innerHTML = filteredItems
+        .map((item, idx) => {
+          const isSelected = idx === selectedIndex;
+          const external = item.type === 'link' ? 'target="_blank" rel="noopener noreferrer"' : '';
+          const thumbHtml = item.thumb
+            ? `<img src="${item.thumb}" alt="" class="w-10 h-7 rounded object-cover border border-zinc-700/60 shrink-0" />`
+            : '';
+          const copyBtnHtml = item.rawCopy
+            ? `<button type="button" data-copy-idx="${idx}" class="cmd-copy-btn shrink-0 px-2 py-1 rounded-md font-mono text-[10px] border border-zinc-300 dark:border-zinc-700 hover:border-yellow-400 text-zinc-600 dark:text-zinc-300">Copy Raw</button>`
+            : '';
+
+          return `
+            <div class="cmd-row flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-colors ${
+              isSelected
+                ? 'bg-zinc-100 dark:bg-zinc-800/90'
+                : 'hover:bg-zinc-50 dark:hover:bg-zinc-800/50'
+            }">
+              <a href="${item.url}" ${external} class="flex items-center gap-3 min-w-0 flex-1">
+                ${thumbHtml}
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded border ${badgeStyles[item.type]}">${item.type}</span>
+                    <span class="text-xs sm:text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate">${item.title}</span>
+                  </div>
+                  <div class="font-mono text-[11px] text-zinc-500 truncate mt-0.5">${item.subtitle}</div>
+                </div>
+              </a>
+              ${copyBtnHtml}
+            </div>
+          `;
+        })
+        .join('');
+
+      resultsEl.querySelectorAll('.cmd-copy-btn').forEach((btn) => {
+        btn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const idx = Number(btn.getAttribute('data-copy-idx'));
+          const target = filteredItems[idx];
+          if (target?.rawCopy) {
+            await navigator.clipboard.writeText(target.rawCopy);
+            btn.textContent = 'Copied!';
+            setTimeout(() => (btn.textContent = 'Copy Raw'), 1200);
+          }
+        });
+      });
+    }
+
+    // Global triggers (tombol dengan class .open-cmd-palette + Ctrl+K / /)
+    document.querySelectorAll('.open-cmd-palette').forEach((el) => {
+      el.addEventListener('click', () => openPalette());
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        palette.classList.contains('hidden') ? openPalette() : closePalette();
+      } else if (
+        e.key === '/' &&
+        palette.classList.contains('hidden') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openPalette();
+      } else if (!palette.classList.contains('hidden')) {
+        if (e.key === 'Escape') {
+          closePalette();
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          selectedIndex = (selectedIndex + 1) % Math.max(filteredItems.length, 1);
+          renderResults();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          selectedIndex = (selectedIndex - 1 + Math.max(filteredItems.length, 1)) % Math.max(filteredItems.length, 1);
+          renderResults();
+        } else if (e.key === 'Enter' && filteredItems[selectedIndex]) {
+          e.preventDefault();
+          const chosen = filteredItems[selectedIndex];
+          if (chosen.type === 'link') window.open(chosen.url, '_blank', 'noopener,noreferrer');
+          else window.location.href = chosen.url;
+        }
+      }
+    });
+
+    palette.addEventListener('click', (e) => {
+      if (e.target === palette) closePalette();
+    });
+
+    scopeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setScopeUI(btn.getAttribute('data-scope') || 'all');
+        runSearch();
+        input.focus();
+      });
+    });
+
+    input.addEventListener('input', runSearch);
+  })();
+</script>

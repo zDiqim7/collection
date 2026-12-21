@@ -172,5 +172,23 @@ const linkCount = parseLinks(linksContent).length;
         </p>
       </div>
     </a>
+
+    <button
+      type="button"
+      class="open-cmd-palette choose-card md:col-span-12 w-full text-left rounded-2xl border border-zinc-200 dark:border-zinc-800/90 bg-white/70 dark:bg-zinc-900/40 hover:bg-white dark:hover:bg-zinc-900/80 px-5 py-3.5 flex items-center justify-between gap-3 transition-all"
+    >
+      <span class="choose-corner choose-tl"></span>
+      <span class="choose-corner choose-tr"></span>
+      <span class="choose-corner choose-bl"></span>
+      <span class="choose-corner choose-br"></span>
+
+      <span class="flex items-center gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <span class="text-purple-500 dark:text-yellow-400">&gt;_</span>
+        <span>Quick search across walls, links, and docs...</span>
+      </span>
+      <kbd class="px-2 py-1 rounded-md border border-zinc-200 dark:border-zinc-700 font-mono text-[11px] text-zinc-400">
+        Ctrl + K
+      </kbd>
+    </button>
   </div>
 </BaseLayout>

@@ -79,6 +79,12 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Arisu Soft](https://arisusoft.com) — Platform layanan bot dan otomasi dari Arisu Soft
 - [Tailscale](https://tailscale.com/) — Zero Trust mesh VPN berbasis WireGuard untuk menghubungkan perangkat, server, dan jaringan secara aman
 - [Okta Developer](https://developer.okta.com/) — Portal developer, SDK, dan dokumentasi IAM/autentikasi (SSO, MFA, OAuth 2.0/OIDC) dari Okta
+- [Altare](https://altare.gg) — Platform cloud hosting (gratis & berbayar) untuk server Minecraft, bot Discord, VPS, dan aplikasi web
+- [FreeSandboxes](https://freesandboxes.com/) — Direktori machine-verified untuk free tier developer sandbox, microVM, dan cloud environment
+- [Oracle Cloud Free Tier](https://www.oracle.com/cloud/free/) — Layanan cloud Always Free (VM ARM Ampere, AMD micro, Autonomous DB, dan storage) plus kredit trial
+- [Northwest Domains](https://www.northwestregisteredagent.com/domains) — Layanan registrasi domain dengan privasi WHOIS dan paket identitas bisnis
+- [163api.cn](https://www.163api.cn/) — Layanan/platform API Tiongkok (belum terindeks publik, cek langsung sebelum dipakai)
+- [Readme Typing SVG](https://github.com/DenverCoder1/readme-typing-svg) — Generator animasi teks mengetik SVG kustom untuk hiasan profil GitHub dan README
 
 ## 4. AI Agents, MCP & Coding Assistants
 
@@ -100,6 +106,9 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [unslop](https://github.com/heydamir/unslop) — Agent skill dan tool untuk menyaring serta merapikan UI generik hasil AI
 - [pstack](https://github.com/backnotprop/pstack) — Koleksi skill, prinsip, dan playbook engineering untuk AI coding agents agar mengurangi slop code
 - [Cursor Plugins](https://github.com/cursor/plugins) — Spesifikasi dan repositori plugin resmi untuk Cursor IDE (rules, skills, agents, commands, dan MCP)
+- [skills.rest](https://skills.rest) — Direktori Agent Skills (`SKILL.md`) untuk panduan prosedural AI coding agents seperti desain REST API
+- [AI for UI Skills](https://aiforui.dev/skills) — Kumpulan AI design & animation skills karya Emil Kowalski untuk meningkatkan kualitas UI hasil AI
+- [emilkowalski/skills](https://github.com/emilkowalski/skills) — Repositori agent skills sebagai konteks "taste" & verifikasi frontend/animasi agar AI menilai UI dengan standar nyata
 - [Prompts.chat](https://prompts.chat) — Kumpulan prompt siap pakai untuk berbagai kebutuhan AI
 - [Devin AI](https://devin.ai) — Autonomous AI software engineer dari Cognition
 - [Lovable](https://lovable.dev) — AI fullstack web app builder
@@ -205,6 +214,8 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [Tubi TV](https://tubitv.com) — Streaming film & TV gratis legal (alternatif Netflix / Disney+)
 - [Pluto TV](https://pluto.tv) — Live TV dan film gratis (alternatif Hulu)
 - [Movie-Box](https://movie-box.co) — Streaming film gratis
+- [Miruro](https://miruro.cx/) — Platform streaming anime gratis sub/dub HD tanpa registrasi
+- [ApkVision](https://apkvision.org/) — Katalog unduhan APK, MOD, dan port game Android (hati-hati risiko keamanan APK pihak ketiga)
 - [Spotify Web](https://open.spotify.com) — Streaming musik gratis via browser
 - [Demus](https://demus.app) — Streaming musik gratis di iOS/macOS (alternatif Apple Music)
 - [cliamp](https://github.com/bjarneo/cliamp) — Terminal music player ringan (alternatif Spotify client)
@@ -233,6 +244,7 @@ Kumpulan curated links, tools, referensi desain, AI resources, dan repositori pi
 - [LanguagePod101](https://www.innovativelanguage.com) — Platform belajar berbagai bahasa asing
 - [Medium](https://medium.com) — Platform blog & artikel teknis terbaik dari praktisi industri
 - [Atlas.org](https://atlas.org) — Sumber referensi dan pembelajaran terbuka
+- [ZeroUni (Cybersecurity Analyst)](https://zerouni.study/#cybersecurity-analyst) — Roadmap belajar 12 bulan gratis dengan proyek bulanan, textbook gratis, dan prompt AI tutor (domain baru, waspada sebelum buat akun/transaksi)
 - [LearnHarness](https://github.com/amosblomqvist/learnharness) — Aplikasi desktop open-source berbasis AI tutor terstruktur untuk belajar materi kompleks secara lokal
 - [Ailene](https://www.ailene.id/) — Platform pembelajaran online berbahasa Indonesia untuk menguasai AI dan workflow kerja sehari-hari
 

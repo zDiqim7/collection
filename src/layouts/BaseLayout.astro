@@ -215,17 +215,35 @@ const navItems = [
           }
           requestAnimationFrame(animateRing);
 
-          // Efek morph saat hover tombol / link / kartu
-          const interactiveTargets = document.querySelectorAll('a, button, .choose-card');
-          interactiveTargets.forEach((el) => {
-            el.addEventListener('mouseenter', () => {
-              ring.classList.add('w-11', 'h-11', '-ml-[22px]', '-mt-[22px]', 'bg-yellow-400/10', 'dark:bg-purple-500/15');
-              ring.classList.remove('w-8', 'h-8', '-ml-4', '-mt-4');
-            });
-            el.addEventListener('mouseleave', () => {
-              ring.classList.remove('w-11', 'h-11', '-ml-[22px]', '-mt-[22px]', 'bg-yellow-400/10', 'dark:bg-purple-500/15');
-              ring.classList.add('w-8', 'h-8', '-ml-4', '-mt-4');
-            });
+          // Efek morph saat hover tombol / link / kartu (termasuk elemen dinamis)
+          const interactiveSelector = 'a, button, .choose-card';
+          const setRingExpanded = (expanded) => {
+            ring.classList.toggle('w-11', expanded);
+            ring.classList.toggle('h-11', expanded);
+            ring.classList.toggle('-ml-[22px]', expanded);
+            ring.classList.toggle('-mt-[22px]', expanded);
+            ring.classList.toggle('bg-yellow-400/10', expanded);
+            ring.classList.toggle('dark:bg-purple-500/15', expanded);
+            ring.classList.toggle('w-8', !expanded);
+            ring.classList.toggle('h-8', !expanded);
+            ring.classList.toggle('-ml-4', !expanded);
+            ring.classList.toggle('-mt-4', !expanded);
+          };
+
+          document.addEventListener('mouseover', (e) => {
+            if (e.target instanceof Element && e.target.closest(interactiveSelector)) {
+              setRingExpanded(true);
+            }
+          });
+
+          document.addEventListener('mouseout', (e) => {
+            if (
+              e.target instanceof Element &&
+              e.target.closest(interactiveSelector) &&
+              !(e.relatedTarget instanceof Element && e.relatedTarget.closest(interactiveSelector))
+            ) {
+              setRingExpanded(false);
+            }
           });
         }
       }
